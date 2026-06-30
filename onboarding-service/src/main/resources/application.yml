@@ -1,0 +1,23 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: onboarding-service
+
+  # Aceleași setări RabbitMQ pentru a asculta pe același server
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  # Bază de date separată pentru decuplare!
+  datasource:
+    url: jdbc:postgresql://localhost:5432/onboarding_db
+    username: postgres
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
